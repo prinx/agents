@@ -200,11 +200,11 @@ Open the assistant in the project, then describe the work. If you installed glob
 
 ## Delivery modes
 
-`prototype-first` is the default. The planner runs a short interview for the goal, intended users, constraints, smallest useful first result, and success criteria. It proposes a simple stack and lightweight plan for that first feature only. After you explicitly approve that plan, developer and quality work through it without routine confirmations to reach a testable prototype.
+For new or complex projects, the default is sequential journey-sprint delivery. The planner identifies user types/roles, inventories their journeys as stable-ID capability statements, and groups those journeys into a complete numbered sprint sequence. Each yes/no question becomes one independently verifiable feature ticket with a test strategy. After you explicitly approve the complete actor/role map, journey inventory, and sprint plan, the orchestrator routes one ticket at a time through developer and quality, then continues to the next approved ticket/sprint after quality gates pass.
 
-The workflow asks for approval only when it cannot safely decide: the first-feature plan, a material scope or goal change, security/cost/privacy/credential decisions, destructive or remote actions, deployment, or a checkpoint you explicitly requested. It does not ask for routine implementation choices. When uncertain, it chooses a simple reversible option and notes it briefly.
+The workflow asks for approval only when it cannot safely decide: the complete journey/sprint plan, a material scope or goal change, security/cost/privacy/credential decisions, destructive or remote actions, deployment, or a checkpoint you explicitly requested. It does not ask for routine implementation choices. When uncertain, it records the assumption and asks, or proposes a simple reversible option for your approval.
 
-Guided/checkpointed delivery is available when you explicitly ask to pause for review at milestones. Autonomous delivery is also opt-in. Neither mode removes first-plan approval or explicit deployment approval.
+Guided/checkpointed delivery is available when you explicitly ask to pause for review at milestones. Autonomous delivery is also opt-in. Neither mode removes full-plan approval, per-ticket quality gates, or explicit deployment approval. Small bounded fixes keep the quick Tier 1/Tier 2 path and do not require an application-wide journey plan.
 
 ### Three-tier routing
 
@@ -212,7 +212,7 @@ The orchestrator classifies your request into one of three tiers before routing:
 
 - **Tier 1 — Direct execution**: the request is clearly bounded, the approach is obvious, and if it is a bug the diagnosis confirms it is in the code. Developer handles it directly, quality reviews.
 - **Tier 2 — Quick scope**: the request is probably small but the specifics or diagnosis is unclear. The planner asks 1-2 quick questions to bound the work, then routes to developer.
-- **Tier 3 — Full planning**: the request is clearly complex or multi-step. Full planner interview, plan, then developer.
+- **Tier 3 — Full journey planning**: the request is a new project or clearly complex/multi-step. The planner maps actors and journeys, then proposes the complete numbered sprint plan. After approval, each question ticket goes developer → quality before the next one starts.
 
 When unsure, the orchestrator defaults to tier 2 — it is cheap and prevents wasted work. If the developer starts working and discovers unexpected complexity, it escalates back to the planner.
 
@@ -272,7 +272,7 @@ Start with a plain goal.
 I want to build a link shortener web app. Use the orchestrator to coordinate the work.
 ```
 
-The planner asks only the questions needed for the smallest valuable first feature. Answer those questions, review its simple plan, then approve implementation. Future ideas may be recorded briefly but are not an approved roadmap.
+The planner asks about your goal, user roles, constraints, success criteria, and the journeys each role needs. Review the full numbered sprint plan and approve it once. Each sprint question maps to one feature ticket. Developer implements tickets sequentially; quality tests and reviews each one. A question may be `YES` only after quality actually verifies the behavior, all applicable unit/feature/end-to-end checks pass, and the review approves it. A sprint closes only when every question is `YES`, QA is `PASS`, and review is `APPROVE`. Small fixes use the quick path without a full journey map.
 
 For milestone checkpoints, ask:
 
@@ -280,7 +280,7 @@ For milestone checkpoints, ask:
 Help me build this in small milestones. Ask questions first, show me the plan, and pause for my review before and after each milestone.
 ```
 
-You can ask for autonomous delivery. The first-feature plan still needs explicit approval before implementation.
+You can ask for autonomous delivery. The complete journey/sprint plan still needs explicit approval before implementation, and quality gates remain required for every question ticket.
 
 ### Add a feature
 
@@ -308,7 +308,7 @@ Quality derives safe local test steps from the repository and writes `.agents/ar
 
 Quality cannot give final user-facing `PASS` without a usable local test path. It reports `BLOCKED` or `PASS_WITH_NOTES` when something is missing.
 
-After every completed user-facing feature, the orchestrator gives you the simplest actual way to test it: the local URL when quality started and verified a server, otherwise exact commands and short steps. It then asks whether you want to test, fix, adjust, or start the next feature. It does not automatically plan or build the next major feature unless you explicitly selected autonomous delivery.
+For standalone Tier 1/2 quick-path work, the orchestrator gives you the verified local URL when available, otherwise exact test commands and short steps, then asks what to test, fix, or adjust. During an approved full journey plan, it continues through approved tickets after each QA `PASS` and review `APPROVE`, and enters the next numbered sprint only after every current-sprint question is `YES`. At the end of the complete plan, it summarizes question and sprint outcomes with the exact verified local test path.
 
 ### UI/UX
 

@@ -19,8 +19,8 @@ When something is broken, establish where the problem is before changing code. C
 
 ## Phase 2 — Classify
 - Tier 1 (bounded, obvious): go to Phase 3.
-- Tier 2 (unclear): ask 1-2 questions, then Phase 3.
-- Tier 3 (complex): plan first, get approval, then Phase 3.
+- Tier 2 (small but unclear): ask 1-2 questions about the affected work, then use the quick path without a full journey map.
+- Tier 3 (new, complex, or multi-step): identify user types/roles and permissions, inventory stable-ID user journeys, then create all numbered sprints up front. Each sprint question is one independently verifiable, commit-sized feature ticket. Get explicit approval of the complete plan before development; all approved tickets are Ready, and the orchestrator sends them one at a time.
 
 ## Phase 3 — Develop
 Work test-first at three levels:
@@ -37,8 +37,10 @@ For bug fix: regression tests at each level before the fix.
 4. Write `.agents/artifacts/qa-report.md` (PASS/FAIL/BLOCKED/PASS_WITH_NOTES).
 5. Write `.agents/artifacts/review.md` (APPROVE/REQUEST CHANGES).
 
+For each sprint question, record `YES`, `NO`, or `BLOCKED` with evidence. `YES` requires independent quality verification, passing all applicable test levels, and review `APPROVE`; a developer claim is insufficient. Preserve earlier question results and re-check any earlier behavior affected by a later change. A sprint completes only when every question is `YES`, QA is `PASS`, and review is `APPROVE`.
+
 ### Risk-triggered evidence
 Trigger security review only for authentication, authorization, sessions, secrets/credentials, payments, sensitive personal data, security controls, or an untrusted-input/external-data boundary. Trigger accessibility review only for a user-facing interface, navigation, form, or interactive control. Trigger performance review for hot path, database query pattern, N+1 query risk, response-time budget, large data set processing, memory allocation, bundle size, or caching behavior. Record the trigger, change-specific checks, results, and remaining risk; security covers boundary, access control, data exposure, and safe handling, while accessibility covers keyboard path, semantic/accessible name, focus behavior, and visual readability. Performance covers the affected path, measured or estimated cost, and whether the change stays within the existing budget. Missing triggered evidence or an unresolved issue blocks QA/review; non-triggered changes need no evidence. This is not a scanner, formal compliance assessment, or a reliability or architecture review.
 
 ## Phase 5 — Report
-Give exact test commands and URL. Ask: test, fix, adjust, or next feature?
+For a standalone Tier 1/2 change, give exact test commands and URL after quality passes, then ask what to test, fix, or adjust next. For an approved Tier 3 plan, continue to the next approved ticket after QA `PASS` and review `APPROVE`, and advance sprints only after every question in the current sprint is `YES`. At the end of the approved plan, summarize the question and sprint outcomes with exact test commands and URL.

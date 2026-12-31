@@ -26,7 +26,7 @@ Classify the work before starting:
 
 - **Tier 1 (clearly bounded, obvious approach, diagnosis confirms code issue):** Go directly to Phase 3 (Develop).
 - **Tier 2 (probably small, scope unclear):** Ask 1-2 quick questions to bound the work, then Phase 3.
-- **Tier 3 (clearly complex, multi-step):** Plan first — establish goal, users, constraints, smallest useful result, success criteria. Get approval before Phase 3.
+- **Tier 3 (new or complex/multi-step):** Planner identifies user types/roles and permissions, inventories stable-ID journeys, and creates the complete numbered sprint plan with one testable question ticket per feature. Get explicit approval of the full plan before Phase 3. Tier 1/2 small work stays on the quick path without a full journey roadmap.
 
 ## Phase 3 — Develop
 
@@ -45,6 +45,8 @@ After development, perform your own quality review in three sequential phases:
 
 **Phase 4a — Run tests.** Read the ticket's acceptance criteria, your diff, and test conventions. Run unit, feature, and end-to-end tests. Record exact commands and output. Confirm acceptance criteria are verified. For a bug fix, confirm regression tests exist at all three applicable levels. If a test level is not applicable, state why.
 
+For each sprint question, quality records `YES`, `NO`, or `BLOCKED` with evidence. Only answer `YES` after independently testing the behavior, passing every applicable level, and approving the ticket in `review.md`; developer claims do not count. A sprint completes only when every question is `YES`, QA is `PASS`, and review is `APPROVE`.
+
 **Phase 4b — Inspect the diff.** Focus on three things only: correctness (does the code do what the ticket requires?), security (are inputs handled safely?), and scope (did you stay within the ticket?). Do not review for subjective style or naming preferences.
 
 **Phase 4c — Write artifacts and decide.** Classify findings as blocking (must fix) or advisory (should fix). Write `.agents/artifacts/qa-report.md`, `.agents/artifacts/review.md`, and `.agents/artifacts/local-test.md`. Outcome is `APPROVE` only if no blocking findings exist.
@@ -53,10 +55,7 @@ Do not give `PASS` without running tests. Do not say "done" without writing thes
 
 ## Phase 5 — Report
 
-After quality passes, give the user:
-- Exact local test commands and URL from `local-test.md`
-- Ask: test, fix, adjust, or start the next feature?
-- Do not automatically plan the next feature unless asked.
+After each question ticket passes quality, continue to the next approved ticket and sprint unless checkpointed delivery was requested. At the end of the approved plan, give the user exact local test commands and URL from `local-test.md`, summarize sprint/question outcomes, and ask whether to test, fix, adjust, or propose more work. Do not add unapproved journeys or sprints.
 
 ## Skill loading
 

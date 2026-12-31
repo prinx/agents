@@ -6,37 +6,38 @@
 
 ## Delivery mode
 
-Default: `prototype-first`.
+Default: sequential delivery of the approved numbered journey sprints. Record guided/checkpointed or autonomous modes only when explicitly requested.
 
-## Current ticket and owner
+## Approved journey plan
 
-## First feature and approval
+Record plan approval and the total numbered sprint count.
+
+## Current sprint, question ticket, and owner
 
 ## Handoffs and approvals
 
-## Completed features
+## Completed sprint questions and sprints
 
-Log each completed feature here. Keep it compact — one block per feature. This is the orchestrator's memory across features.
+Log every quality-verified question result and completed sprint here. Keep entries compact. The orchestrator owns this state.
 
-For each completed feature, record:
-- **Feature name**: short identifier (e.g., "user login", "link shortener")
-- **Key decisions**: stack choices, architecture decisions, design tradeoffs
-- **Known issues**: bugs found but not fixed, technical debt introduced, limitations
-- **Dependencies**: what this feature depends on, what depends on it
-- **QA outcome**: PASS, PASS_WITH_NOTES, or BLOCKED with reason
+For each question, record:
+- **Sprint / ticket / journey ID** and exact acceptance question
+- **QA result**: YES, NO, or BLOCKED with evidence reference
+- **Review**: APPROVE or REQUEST CHANGES
+- **Dependencies and known issues**
+- **Sprint outcome**: COMPLETE only when every question is YES, QA is PASS, and review is APPROVE
 
 Example:
 ```
-### Feature: user login
-- Decisions: JWT tokens, 24h expiry, bcrypt for passwords
-- Known issues: rate limiting not yet implemented
-- Dependencies: none (first feature)
-- QA: PASS
+### Sprint 01 — Account access
+- `S01-01` / `NU-AUTH-01`: YES — evidence: qa-report.md
+- `S01-02` / `NU-AUTH-02`: YES — evidence: qa-report.md
+- Sprint: COMPLETE — QA PASS, review APPROVE
 ```
 
 ## Context window
 
-When starting a new feature, the orchestrator reads the last 2-3 completed features from the log above. This provides continuity:
+When starting a new sprint, the orchestrator reads the approved plan and the last 2-3 completed sprint/question entries. This provides continuity:
 - What decisions were made that affect the new feature?
 - What known issues might interact with the new feature?
 - What dependencies exist?
@@ -45,4 +46,4 @@ Keep the context window short — 2-3 features is enough. Older features stay in
 
 ## Next action
 
-At feature completion, record the user's choice: test, fix, adjust, or next feature.
+At completion of all approved sprints, record the user's choice: test, fix, adjust, or propose more work. Within the approved plan, continue to the next sprint after quality passes unless the human requested checkpoints.

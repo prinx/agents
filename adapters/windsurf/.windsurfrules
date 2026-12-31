@@ -20,7 +20,7 @@ Classify the work before starting:
 
 - **Tier 1 (clearly bounded, obvious approach, diagnosis confirms code issue):** Go directly to Phase 3 (Develop).
 - **Tier 2 (probably small, scope unclear):** Ask 1-2 quick questions to bound the work, then Phase 3.
-- **Tier 3 (clearly complex, multi-step):** Plan first — establish goal, users, constraints, smallest useful result, success criteria. Get approval before Phase 3.
+- **Tier 3 (new or complex/multi-step):** Planner identifies user types/roles and permissions, inventories stable-ID journeys, and creates the complete numbered sprint plan with one testable question ticket per feature. Get explicit approval of the full plan before Phase 3. Tier 1/2 small work stays on the quick path without a full journey roadmap.
 
 ## Phase 3 — Develop
 
@@ -37,20 +37,19 @@ Respect approved scope. Choose the smallest working solution. Do not add infrast
 
 After development, perform your own quality review:
 
-1. Run all tests at all three levels and record results.
+1. Read sprint/ticket/journey IDs and the exact question; run all applicable unit, feature, and end-to-end tests and record results.
 2. Inspect the diff for correctness, regressions, security, maintainability.
 3. Write `.agents/artifacts/local-test.md` with the simplest test path organized by test level.
 4. Write `.agents/artifacts/qa-report.md` with `PASS`, `FAIL`, `BLOCKED`, or `PASS_WITH_NOTES`.
 5. Write `.agents/artifacts/review.md` with `APPROVE` or `REQUEST CHANGES`.
 
+Record each sprint question `YES`, `NO`, or `BLOCKED` with evidence. `YES` requires independent quality verification, passing all applicable test levels, and review approval. Never mark an untested question `YES`. A sprint completes only when all questions are `YES`, QA is `PASS`, and review is `APPROVE`.
+
 Do not give `PASS` without running tests. Do not say "done" without writing these artifacts.
 
 ## Phase 5 — Report
 
-After quality passes, give the user:
-- Exact local test commands and URL from `local-test.md`
-- Ask: test, fix, adjust, or start the next feature?
-- Do not automatically plan the next feature unless asked.
+After each question ticket passes quality, continue to the next approved ticket and sprint unless checkpointed delivery was requested. At the end of the approved plan, give the user exact local test commands and URL from `local-test.md`, summarize sprint/question outcomes, and ask whether to test, fix, adjust, or propose more work. Do not add unapproved journeys or sprints.
 
 ## UI/UX
 

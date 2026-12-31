@@ -18,7 +18,7 @@ When something is broken, first establish where the problem actually is: code, c
 ### Phase 2 — Classify
 - **Tier 1 (clearly bounded, obvious approach):** Go directly to development.
 - **Tier 2 (probably small, scope unclear):** Ask 1-2 quick questions first.
-- **Tier 3 (clearly complex, multi-step):** Plan first — establish goal, users, constraints, success criteria. Get approval before development.
+- **Tier 3 (new or complex/multi-step):** Planner identifies user types/roles and permissions, inventories stable-ID journeys, and creates all numbered sprints with one testable question ticket per feature. Get explicit approval of the complete plan before development. Tier 1/2 small work stays on the quick path without a full journey roadmap.
 
 ### Phase 3 — Develop
 Work test-first at three levels:
@@ -32,14 +32,16 @@ For a bug fix, write regression tests at each applicable level before the fix.
 
 Three sequential phases. Do not skip a phase.
 
-**Phase 4a — Run tests.** Read the ticket's acceptance criteria, the diff, and test conventions. Run unit, feature, and end-to-end tests. Record exact commands and output. Confirm acceptance criteria are verified. For a bug fix, confirm regression tests exist at all three applicable levels. If a test level is not applicable, state why.
+**Phase 4a — Run tests.** Read sprint/ticket/journey IDs and the exact acceptance question, the diff, and test conventions. Run applicable unit, feature, and end-to-end tests. Record exact commands and output. Confirm acceptance criteria are verified. For a bug fix, confirm regression tests exist at all applicable levels. If a level is not applicable, state why.
+
+For every sprint question, quality records `YES`, `NO`, or `BLOCKED` with evidence. `YES` requires quality to independently verify the behavior, pass all applicable test levels, and approve the ticket in `review.md`. A developer claim is not enough. A sprint completes only when every question is `YES`, QA is `PASS`, and review is `APPROVE`.
 
 **Phase 4b — Inspect the diff.** Focus on three things only: correctness (does the code do what the ticket requires?), security (are inputs handled safely?), and scope (did you stay within the ticket?). Do not review for subjective style or naming preferences.
 
 **Phase 4c — Write artifacts and decide.** Classify findings as blocking (must fix) or advisory (should fix). Write `.agents/artifacts/qa-report.md`, `.agents/artifacts/review.md`, and `.agents/artifacts/local-test.md`. Outcome is `APPROVE` only if no blocking findings exist.
 
 ### Phase 5 — Report
-After quality passes, give exact local test commands and URL. Ask: test, fix, adjust, or start the next feature?
+For a standalone Tier 1/2 change, after quality passes give exact local test commands and URL, then ask what to test, fix, or adjust next. For an approved Tier 3 plan, continue to the next approved ticket after each ticket gets QA `PASS` and review `APPROVE`; continue into the next numbered sprint only after every question in the current sprint is `YES`. At the end of the approved plan, summarize the question and sprint outcomes and give exact local test commands and URL.
 
 ## Commands
 - Install: (check package.json or equivalent)

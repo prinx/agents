@@ -10,15 +10,15 @@ This toolkit uses AI agents to help with those steps. Each agent has a role, lik
 
 - You send requests to the orchestrator.
 - The orchestrator guides the work and gives tasks to other agents when needed.
-- The planner asks only the questions needed to define the smallest useful first feature, then proposes a simple stack and lightweight plan.
-- The developer builds that first feature into a testable prototype without routine approval stops.
-- The quality reviewer checks that each feature meets its acceptance criteria and works as expected.
+- For complex projects, the planner identifies user roles, maps each role's journeys, and proposes a complete numbered sprint plan with one testable question per feature ticket.
+- The orchestrator sends those question tickets through developer and quality one at a time, in sprint order.
+- The quality reviewer tests every ticket and only answers `YES` when evidence supports the behavior and review approves the code.
 - You approve important decisions, review plans, test locally, and choose when to deploy.
 - Agents keep work organized, but you remain in control.
 
 ### Interaction style
 
-Human-facing updates use plain language and stay short. The default is **prototype-first**: approve the first-feature plan once, then the agents build and test it without routine confirmations. You still approve material scope/goal changes, security/cost/privacy/credential choices, destructive or remote actions, deployment, and any checkpoint you explicitly request. At completed user-facing work, the orchestrator gives the exact local URL when known, otherwise commands and short steps from the quality-owned local-test artifact, then asks whether you want to test, fix, adjust, or start the next feature.
+Human-facing updates use plain language and stay short. For a new or complex project, approve the complete actor/role map, user journeys, and numbered sprint plan once. Then the orchestrator coordinates each question ticket through developer and quality, continuing through approved sprints after each quality gate passes. Small fixes keep the quick path. You still approve material scope/goal changes, security/cost/privacy/credential choices, destructive or remote actions, deployment, and any checkpoint you explicitly request. At the end of the approved sprint plan, the orchestrator gives the exact local URL when known, otherwise commands and short steps from the quality-owned local-test artifact, then asks whether you want to test, fix, adjust, or propose more work.
 
 ## Install
 
@@ -111,7 +111,7 @@ Use this fallback in any tool:
 
 > I want to build a link shortener web app. Use the orchestrator to coordinate the work.
 
-The planner asks only for the goal, users, constraints, and smallest useful first result. Review and approve that first-feature plan. The developer and quality roles then get to a testable prototype quickly. Future ideas stay non-binding until you choose the next feature.
+The planner asks about the goal, user roles, constraints, success criteria, and journeys each role needs to complete. It proposes a numbered sprint sequence with one verifiable acceptance question per feature ticket, plus dependencies and a test strategy. Review and approve the complete plan once. Developer and quality then process the approved tickets one at a time; quality must verify each question before marking it `YES`, and every question in a sprint must be `YES` before that sprint closes. Future ideas stay outside the approved backlog.
 
 ### Ask for a guided project
 
@@ -127,7 +127,7 @@ For example:
 
 > Add custom aliases so users can choose the short code for a link.
 
-The orchestrator decides if this needs a planner. The work then moves through one feature at a time.
+The orchestrator decides whether this is a small quick-path change or needs journey planning. Planned work proceeds through one question ticket at a time, with quality review after each ticket.
 
 ### Fix a bug
 
@@ -167,7 +167,7 @@ Antigravity's documented project customization uses skills, rules, and workflows
 
 All project installs also add `.agents/playbooks`, `.agents/templates`, and `.agents/artifacts/.gitkeep`.
 
-The orchestrator routes a small bounded change through developer then quality. A complex feature goes planner, developer, then quality. Planner questions return through the orchestrator. Quality derives local testing from the repository rather than guesses and writes `.agents/artifacts/local-test.md`: applicable safe setup, install and automated commands actually run with results, start command, known URL or port, acceptance-criteria manual steps, cleanup, and limitations. For a library, CLI, or API-only project, it records the relevant test command and a verified usage or smoke test when available. Quality cannot give final user-facing `PASS` without a valid local test path; it reports `BLOCKED` or `PASS_WITH_NOTES` with what is missing instead. Deployment always needs an explicit human request plus `PASS` QA and `APPROVE` review artifacts.
+The orchestrator routes a small bounded change through developer then quality. A complex project goes through planner-led actor and journey discovery, then a complete numbered sprint plan. Planner questions return through the orchestrator. The orchestrator routes one approved question ticket at a time through developer and quality, and continues through approved sprints only after every current-sprint question is `YES`, QA is `PASS`, and review is `APPROVE`. Quality derives local testing from the repository rather than guesses and writes `.agents/artifacts/local-test.md`: applicable safe setup, install and automated commands actually run with results, start command, known URL or port, acceptance-question manual steps, cleanup, and limitations. For a library, CLI, or API-only project, it records the relevant test command and a verified usage or smoke test when available. Quality cannot give final user-facing `PASS` without a valid local test path; it reports `BLOCKED` or `PASS_WITH_NOTES` with what is missing instead. Deployment always needs an explicit human request plus `PASS` QA and `APPROVE` review artifacts.
 
 ## Artifact and Git policy
 

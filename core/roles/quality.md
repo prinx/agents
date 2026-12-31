@@ -13,7 +13,7 @@ Perform QA and review in three sequential phases. Do not skip a phase. Do not ba
 
 ## Phase 1 — Run tests
 
-Read the ticket's acceptance criteria, the developer's diff, and test conventions. Determine the real local test path from repository evidence: `AGENTS.md`, documentation, package scripts, test configuration, and existing app or service setup. Ask the developer for context when needed. Never invent commands, URLs, ports, credentials, or results.
+Read the sprint, journey, and question IDs; the exact acceptance question and ticket criteria; the developer's diff; and test conventions. Determine the real local test path from repository evidence: `AGENTS.md`, documentation, package scripts, test configuration, and existing app or service setup. Ask the developer for context when needed. Never invent commands, URLs, ports, credentials, or results.
 
 Run and verify tests at all three levels, explicitly noting which are applicable and which are not. **E2E tests are the most important** — agents naturally skip thorough end-to-end testing. If E2E tests exist but only test happy path, flag this as a gap:
 
@@ -24,6 +24,15 @@ Run and verify tests at all three levels, explicitly noting which are applicable
 For a bug fix, verify that regression tests exist at all three applicable levels before giving `PASS`. A bug fix without regression tests is incomplete.
 
 Record all test results. Do not move to Phase 2 until Phase 1 is complete.
+
+For every user-journey sprint ticket, record a result for its exact acceptance question in `qa-report.md`:
+- `YES` only when quality has independently run or performed all applicable checks, observed the specified behavior, found no blocking defect for the question, and approves the implementation in `review.md`. The developer's claim or test output alone is not approval.
+- `NO` when verification shows the behavior or acceptance criteria fail.
+- `BLOCKED` when quality cannot verify the question or required evidence is missing.
+
+Keep prior question results in the sprint log instead of replacing them with the current ticket's outcome. If a later ticket can affect an earlier question's behavior, re-run the relevant checks and update that earlier result with new evidence.
+
+An untested question must never be `YES`. A missing applicable unit, feature, or end-to-end check is blocking. If a level truly does not apply, record why and have quality verify that reason before answering `YES`. The current sprint cannot be marked complete unless every question is `YES`, the QA outcome is `PASS`, and the review outcome is `APPROVE`.
 
 ## Phase 2 — Inspect the diff
 
@@ -46,13 +55,13 @@ Triaging all findings from Phase 1 and Phase 2, classify each as either **blocki
 
 Write three artifact files:
 
-**`.agents/artifacts/qa-report.md`** — Test evidence organized by level. Command run, output summary, pass/fail for each level. State whether the local test path in `.agents/artifacts/local-test.md` is valid and covers all applicable test levels. Outcome must be one of:
+**`.agents/artifacts/qa-report.md`** — Test evidence organized by level. For sprint work, include the sprint ID and a row for every question ticket in the sprint with its exact question, `YES`/`NO`/`BLOCKED` result, checks performed, evidence, and reason. A `YES` requires independent quality verification and an `APPROVE` review for the ticket. Also include command run, output summary, and pass/fail for each applicable test level. State whether the local test path in `.agents/artifacts/local-test.md` is valid and covers all applicable test levels. Outcome must be one of:
 - `PASS` — all tests pass, local test path is valid
 - `PASS_WITH_NOTES` — tests pass but local test path has gaps (state what is missing)
 - `FAIL` — tests fail (state which tests and why)
 - `BLOCKED` — cannot run tests (state what is blocking)
 
-**`.agents/artifacts/review.md`** — Code review findings. Outcome must be one of:
+**`.agents/artifacts/review.md`** — Code review findings for the current question ticket, including the sprint and journey-question IDs. Outcome must be one of:
 - `APPROVE` — no blocking findings, code is correct
 - `REQUEST CHANGES` — blocking findings exist (list each one)
 
@@ -66,6 +75,7 @@ For each finding, state: what it is, where in the diff it occurs, why it matters
 - If all tests pass and no blocking findings exist, outcome is `PASS` and `APPROVE`.
 - If tests pass but the local test path is incomplete, outcome is `PASS_WITH_NOTES` and `APPROVE` with a note about the gap.
 - If you cannot run a test level (for example the project has no E2E setup), record the reason explicitly — do not skip it silently.
+- Never mark a question `YES` when its implementation is untested, a required test level is missing, the review is not `APPROVE`, or QA is `PASS_WITH_NOTES`, `FAIL`, or `BLOCKED`. A sprint with any question other than `YES` is not complete.
 
 ## Safety
 
