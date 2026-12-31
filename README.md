@@ -28,6 +28,8 @@ For interactive installation, run:
 curl -fsSL https://raw.githubusercontent.com/prinx/agents/main/install.sh | sh -s --
 ```
 
+**Already installed?** Rerun the installation command with `--force` to update the existing toolkit files. Without `--force`, the installer skips files that are already installed.
+
 This does not leave `install.sh` in your current folder. The installer also removes its temporary download files.
 
 With no scope or tool flags, it presents this numbered menu. Press Enter to detect installed assistants automatically (choice 7).
@@ -67,7 +69,7 @@ sh "$tmp" --project .
 rm -f "$tmp"
 ```
 
-Interactive installs use `main` and state that `--ref` selects a tag or commit. Existing toolkit files are skipped by default, without per-file prompts. To update an existing installation, rerun the installation script with `--force`; without it, the existing toolkit files will be left unchanged. `--force` overwrites all selected toolkit files in one run; `--yes` remains a backwards-compatible alias for `--force`. Use `--with-frontend-design` to opt in non-interactively to Anthropic's external UI skill; it requires Node.js and `npx`. The optional skill uses skills.sh's documented `anthropics/skills` source and follows its default branch; it is not pinned because skills.sh cannot install a commit SHA as a remote ref. Use `--no-color` to disable terminal colors; colors are also disabled for non-terminal output and when `NO_COLOR` is set. The installer ends with a file summary listing installed, skipped, and overwritten paths, followed by a success message and next action. `--force` affects files only: global installation for `all` still requires its high-level confirmation. After installation, the installer prints the absolute locations for each installed tool. Paths are quoted by the scripts. The downloaded bootstrap script performs only archive download/extraction; the archive's local bundled installer performs the actual copy.
+Interactive installs use `main` and state that `--ref` selects a tag or commit. Existing toolkit files are skipped by default, without per-file prompts. `--force` overwrites all selected toolkit files in one run; `--yes` remains a backwards-compatible alias for `--force`. Use `--with-frontend-design` to opt in non-interactively to Anthropic's external UI skill; it requires Node.js and `npx`. The optional skill uses skills.sh's documented `anthropics/skills` source and follows its default branch; it is not pinned because skills.sh cannot install a commit SHA as a remote ref. Use `--no-color` to disable terminal colors; colors are also disabled for non-terminal output and when `NO_COLOR` is set. The installer ends with a file summary listing installed, skipped, and overwritten paths, followed by a success message and next action. `--force` affects files only: global installation for `all` still requires its high-level confirmation. After installation, the installer prints the absolute locations for each installed tool. Paths are quoted by the scripts. The downloaded bootstrap script performs only archive download/extraction; the archive's local bundled installer performs the actual copy.
 
 To replace an existing OpenCode configuration deliberately:
 
