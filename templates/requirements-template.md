@@ -1,12 +1,21 @@
 # Requirements
 
-## Problem and users
+## Product goal and success criteria
 
-## First feature scope
+## Actors, roles, and permissions
 
-## Non-goals
+| Role ID | User type | Main goal | Permissions / boundaries |
+| --- | --- | --- | --- |
+|  |  |  |  |
 
-## Acceptance criteria
+## User journeys
+
+List atomic, observable capabilities by role. Assign stable journey IDs, such as `NU-AUTH-01`.
+
+### Role: [name]
+- `[JOURNEY-ID]` should be able to …
+
+## Scope and non-goals
 
 ## Constraints and assumptions
 

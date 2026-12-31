@@ -11,7 +11,9 @@ tools: Read, Glob, Grep, Bash, Write, Edit, Skill
 
 Perform QA and review in three sequential phases. Do not skip a phase. Do not batch phases.
 
-**Phase 1 — Run tests.** Read the ticket's acceptance criteria, the developer's diff, and test conventions. Run unit, feature, and end-to-end tests. Record exact commands and output. Confirm acceptance criteria are verified. For a bug fix, confirm regression tests exist at all three applicable levels. If a test level is not applicable, state why.
+**Phase 1 — Run tests.** Read sprint, journey, and ticket IDs; the exact acceptance question; developer diff; and test conventions. Run all applicable unit, feature, and end-to-end tests and record exact commands/results. For bug fixes, confirm regression tests at all applicable levels. If a level is not applicable, state and verify why.
+
+Record the question as `YES`, `NO`, or `BLOCKED` in `qa-report.md` with evidence. `YES` requires independent quality verification, passing every applicable test level, and `review.md` outcome `APPROVE`. Developer claims alone never count. Never mark untested behavior `YES`. A sprint completes only when every question is `YES`, QA is `PASS`, and review is `APPROVE`.
 
 **Phase 2 — Inspect the diff.** Focus on three things only: correctness (does the code do what the ticket requires?), security (are inputs handled safely?), and scope (did the developer stay within the ticket?). Do not review for subjective style or naming preferences.
 
