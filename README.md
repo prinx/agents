@@ -28,7 +28,11 @@ For interactive installation, run:
 curl -fsSL https://raw.githubusercontent.com/prinx/agents/main/install.sh | sh -s --
 ```
 
-**Already installed?** Rerun the installation command with `--force` to update the existing toolkit files. Without `--force`, the installer skips files that are already installed.
+**Already installed?** Run this command to update existing toolkit files. Choose the assistant and installation scope when prompted:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/prinx/agents/main/install.sh | sh -s -- --force
+```
 
 This does not leave `install.sh` in your current folder. The installer also removes its temporary download files.
 
